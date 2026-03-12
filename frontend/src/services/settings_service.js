@@ -22,7 +22,7 @@ export async function getSettings() {
     }
     return defaultSettings;
   } catch (error) {
-    console.error('Error getting settings:', error);
+    console.log('Error getting settings:', error.message);
     return defaultSettings;
   }
 }
@@ -37,7 +37,7 @@ export async function saveSettings(settings) {
     await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     return true;
   } catch (error) {
-    console.error('Error saving settings:', error);
+    console.log('Error saving settings:', error.message);
     return false;
   }
 }
@@ -55,7 +55,7 @@ export async function updateSetting(key, value) {
     await saveSettings(settings);
     return true;
   } catch (error) {
-    console.error('Error updating setting:', error);
+    console.log('Error updating setting:', error.message);
     return false;
   }
 }
@@ -69,7 +69,7 @@ export async function resetSettings() {
     await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(defaultSettings));
     return true;
   } catch (error) {
-    console.error('Error resetting settings:', error);
+    console.log('Error resetting settings:', error.message);
     return false;
   }
 }

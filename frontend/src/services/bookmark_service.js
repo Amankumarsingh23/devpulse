@@ -15,7 +15,7 @@ export async function getBookmarks() {
     }
     return [];
   } catch (error) {
-    console.error('Error getting bookmarks:', error);
+    console.log('Error getting bookmarks:', error.message);
     return [];
   }
 }
@@ -51,7 +51,7 @@ export async function addBookmark(repo) {
     await AsyncStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
     return true;
   } catch (error) {
-    console.error('Error adding bookmark:', error);
+    console.log('Error adding bookmark:', error.message);
     return false;
   }
 }
@@ -68,7 +68,7 @@ export async function removeBookmark(repoName) {
     await AsyncStorage.setItem(BOOKMARKS_KEY, JSON.stringify(filtered));
     return true;
   } catch (error) {
-    console.error('Error removing bookmark:', error);
+    console.log('Error removing bookmark:', error.message);
     return false;
   }
 }
@@ -83,7 +83,7 @@ export async function isBookmarked(repoName) {
     const bookmarks = await getBookmarks();
     return bookmarks.some(b => b.repo_name === repoName);
   } catch (error) {
-    console.error('Error checking bookmark:', error);
+    console.log('Error checking bookmark:', error.message);
     return false;
   }
 }
@@ -97,7 +97,7 @@ export async function clearBookmarks() {
     await AsyncStorage.removeItem(BOOKMARKS_KEY);
     return true;
   } catch (error) {
-    console.error('Error clearing bookmarks:', error);
+    console.log('Error clearing bookmarks:', error.message);
     return false;
   }
 }

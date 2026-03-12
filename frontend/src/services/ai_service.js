@@ -20,7 +20,7 @@ export async function getAISummary(repoName, description) {
       return cached;
     }
   } catch (error) {
-    console.log('Cache read error:', error);
+    console.log('Cache read error:', error.message);
   }
 
   // Placeholder implementation - replace with actual AI API
@@ -51,7 +51,7 @@ export async function getAISummary(repoName, description) {
   try {
     await AsyncStorage.setItem(cacheKey, summary);
   } catch (error) {
-    console.log('Cache write error:', error);
+    console.log('Cache write error:', error.message);
   }
 
   return summary;
@@ -66,6 +66,6 @@ export async function clearAICache() {
     const aiKeys = keys.filter(key => key.startsWith(AI_CACHE_PREFIX));
     await AsyncStorage.multiRemove(aiKeys);
   } catch (error) {
-    console.log('Clear cache error:', error);
+    console.log('Clear cache error:', error.message);
   }
 }

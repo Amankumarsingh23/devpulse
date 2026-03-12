@@ -11,26 +11,37 @@ const ThemeContext = createContext({
 
 export function ThemeProvider({ children }) {
   const [isDark, setIsDark] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
     loadTheme();
   }, []);
   
   const loadTheme = async () => {
-    const settings = await getSettings();
-    setIsDark(settings.darkMode);
+    try {
+      const settings = await getSettings();
+      setIsDark(settings.darkMode);
+    } catch (error) {
+      console.log('Error loading theme:', error.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
   
   const toggleTheme = async () => {
-    const newValue = !isDark;
-    setIsDark(newValue);
-    await updateSetting('darkMode', newValue);
+    try {
+      const newValue = !isDark;
+      setIsDark(newValue);
+      await updateSetting('darkMode', newValue);
+    } catch (error) {
+      console.log('Error toggling theme:', error.message);
+    }
   };
   
   const colors = isDark ? Colors.dark : Colors.light;
   
   return (
-    <ThemeContext.Provider value={{ isDark, colors, toggleTheme }}>
+    <ThemeContext.Provider value={{ isDark, colors, toggleTheme, isLoading }}>
       {children}
     </ThemeContext.Provider>
   );

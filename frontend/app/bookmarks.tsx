@@ -1,6 +1,6 @@
 // Bookmarks Screen
-import React, { useState, useCallback } from 'react';
-import { View, FlatList, StyleSheet, Text, TouchableOpacity, Alert } from 'react-native';
+import React, { useState, useCallback, useEffect } from 'react';
+import { View, FlatList, StyleSheet, Text, TouchableOpacity, Alert, Platform } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../src/context/ThemeContext';
@@ -14,6 +14,11 @@ export default function BookmarksScreen() {
   const router = useRouter();
   const [bookmarks, setBookmarks] = useState([]);
   const [loading, setLoading] = useState(true);
+  
+  // Load on mount (for web) and on focus (for native)
+  useEffect(() => {
+    loadBookmarks();
+  }, []);
   
   useFocusEffect(
     useCallback(() => {
